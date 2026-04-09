@@ -1,13 +1,13 @@
 // Render "bars" (dark stripes) of barcode
 Render_Bars = true;
 // Render "spaces" (light stripes) of barcode
-Render_Spaces = false;
+Render_Spaces = true;
 
 // Width of each stripe
-Stripe_Width = 5; // [1:0.1:10]
+Stripe_Width = 1; // [0.1:0.1:10]
 
 // Height of stripes
-Stripe_Height = 10; // [1:0.1:20]
+Stripe_Height = 15; // [1:0.1:30]
 
 // Barcode code to create, excluding start/stop characters
 Barcode_Code = "010101";
