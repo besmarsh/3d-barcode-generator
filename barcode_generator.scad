@@ -15,6 +15,15 @@ Barcode_Thickness = 1; // [0.1:0.1:5]
 // Barcode code to create, excluding start/stop characters
 Barcode_Code = "010101";
 
+// Generate a card around the barcode
+Generate_Card = true;
+
+// Card size (width x height x thickness). Width and height must be larger than barcode. Default is approximately standard credit card size
+Card_Size = [85, 54, 0.8];
+
+// Offset of the barcode within the card, from the lower left corner
+Barcode_Offset = [0, 0, 0];
+
 Code_39 = object(
     [
         ["bits_per_char", 12],
@@ -91,7 +100,27 @@ module make_barcode_code_39(code)
 
 module make_barcode()
 {
-    make_barcode_code_39(Barcode_Code);
+    translate(Barcode_Offset)
+    {
+        make_barcode_code_39(Barcode_Code);
+    }
+}
+
+module make_card()
+{
+    color("white")
+    {
+        cube(Card_Size);
+    }
+}
+
+if(Generate_Card)
+{
+    difference()
+    {
+        make_card();
+        make_barcode();
+    }
 }
 
 make_barcode();
