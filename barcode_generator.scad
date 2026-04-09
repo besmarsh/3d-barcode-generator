@@ -89,4 +89,9 @@ module make_barcode_code_39(code)
     }
 }
 
-make_barcode_code_39(Barcode_Code);
+module make_barcode()
+{
+    make_barcode_code_39(Barcode_Code);
+}
+
+make_barcode();
