@@ -34,6 +34,14 @@ Code_39 = object(
     ]
 );
 
+module make_stripe(color)
+{
+    color(color)
+    {
+        cube([Stripe_Width, Stripe_Height, Barcode_Thickness]);
+    }
+}
+
 module make_barcode_character(char_set, char)
 {
     for (stripe = [ 0 : char_set["bits_per_char"] - 1 ])
@@ -41,14 +49,11 @@ module make_barcode_character(char_set, char)
         // Stripe is a bar if the bit is set, otherwise a space
         Bar = (char_set["chars"][char] >> (11 - stripe)) & 0x1;
             
-        color(Bar ? "black" : "white")
+        if((Bar && Render_Bars) || (!Bar && Render_Spaces))
         {
-            if((Bar && Render_Bars) || (!Bar && Render_Spaces))
+            translate([Stripe_Width * stripe, 0, 0])
             {
-                translate([Stripe_Width * stripe, 0, 0])
-                {
-                    cube([Stripe_Width, Stripe_Height, Barcode_Thickness]);
-                }
+                make_stripe(Bar ? "black" : "white");
             }
         }
     }
@@ -62,10 +67,7 @@ module make_barcode_code_39(code)
     make_barcode_character(Code_39, "*");
     translate([Stripe_Width * char_bits, 0, 0])
     {
-        color("white")
-        {
-            cube([Stripe_Width, Stripe_Height, Barcode_Thickness]);
-        }
+        make_stripe("white");
     }
     translate([Stripe_Width * offset_per_char, 0, 0])
     {
@@ -76,10 +78,7 @@ module make_barcode_code_39(code)
                 make_barcode_character(Code_39, code[i]);
                 translate([Stripe_Width * char_bits, 0, 0])
                 {
-                    color("white")
-                    {
-                        cube([Stripe_Width, Stripe_Height, Barcode_Thickness]);
-                    }
+                    make_stripe("white");
                 }
             }
         }
