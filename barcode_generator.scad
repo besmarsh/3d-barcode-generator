@@ -9,6 +9,9 @@ Stripe_Width = 1; // [0.1:0.1:10]
 // Height of stripes
 Stripe_Height = 15; // [1:0.1:30]
 
+// Thickness of barcode
+Barcode_Thickness = 1; // [0.1:0.1:5]
+
 // Barcode code to create, excluding start/stop characters
 Barcode_Code = "010101";
 
@@ -44,7 +47,7 @@ module make_barcode_character(char_set, char)
             {
                 translate([Stripe_Width * stripe, 0, 0])
                 {
-                    square([Stripe_Width, Stripe_Height]);
+                    cube([Stripe_Width, Stripe_Height, Barcode_Thickness]);
                 }
             }
         }
@@ -57,6 +60,13 @@ module make_barcode_code_39(code)
     offset_per_char = char_bits + 1;
 
     make_barcode_character(Code_39, "*");
+    translate([Stripe_Width * char_bits, 0, 0])
+    {
+        color("white")
+        {
+            cube([Stripe_Width, Stripe_Height, Barcode_Thickness]);
+        }
+    }
     translate([Stripe_Width * offset_per_char, 0, 0])
     {
         for(i = [0 : len(code) - 1])
@@ -68,7 +78,7 @@ module make_barcode_code_39(code)
                 {
                     color("white")
                     {
-                        square([Stripe_Width, Stripe_Height]);
+                        cube([Stripe_Width, Stripe_Height, Barcode_Thickness]);
                     }
                 }
             }
