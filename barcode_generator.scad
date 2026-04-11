@@ -1,3 +1,5 @@
+/* [Barcode] */
+
 // Render "bars" (dark stripes) of barcode
 Render_Bars = true;
 // Render "spaces" (light stripes) of barcode
@@ -8,6 +10,8 @@ Barcode_Size = [65, 15, 0.6];
 
 // Barcode code to create, excluding start/stop characters
 Barcode_Code = "010101";
+
+/* [Card] */
 
 // Generate a card around the barcode
 Generate_Card = true;
