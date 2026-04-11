@@ -32,6 +32,7 @@ Barcode_Align_Card_Centre = true;
  * "chars": An Object, where each member is a character in the barcode's character set. The member name is a single-character string identifying the character, and the member value is the binary-encoded stripe pattern of the character
  */
 
+/* https://embeddedengineeringgroup.com/embeddedengineeringgroup/ESE/code39.html */
 Code_39 = object(
     [
         ["bits_per_char", 12],
@@ -53,6 +54,12 @@ Code_39 = object(
 
 /* Generic helper modules */
 
+/**
+ * @brief Make a barcode stripe (single line of colour)
+ *
+ * @param color(String | Vector): Color of the stripe
+ * @param size(Vector[3]): Size of the stripe (XYZ)
+ */
 module make_stripe(color, size)
 {
     color(color)
@@ -61,6 +68,15 @@ module make_stripe(color, size)
     }
 }
 
+/**
+ * @brief Make a barcode character
+ *
+ * @param char_set(Object): Character set for a barcode type. Must conform to requirements of "Barcode type definitions"
+ * @param char(String[1]): Character to make. Must exist in the given char_set
+ * @param stripe_size(Vector[3]): Size of the stripe (XYZ)
+ * @param bars(Boolean): Optionally render bars (dark stripes)
+ * @param spaces(Boolean): Optionally render spaces (light stripes)
+ */
 module make_barcode_character(char_set, char, stripe_size, bars, spaces)
 {
     for (stripe = [ 0 : char_set["bits_per_char"] - 1 ])
@@ -80,6 +96,13 @@ module make_barcode_character(char_set, char, stripe_size, bars, spaces)
 
 /* Barcode type-specific modules */
 
+/**
+ * @brief Make a Code 39 barcode
+ *
+ * @param code(String): Barcode code to generate. All characters in the string must exist in the character set
+ * @param bars(Boolean): Optionally render bars (dark stripes)
+ * @param spaces(Boolean): Optionally render spaces (light stripes)
+ */
 module make_barcode_code_39(code, bars, spaces)
 {
     char_bits = Code_39["bits_per_char"];
@@ -127,6 +150,16 @@ module make_barcode_code_39(code, bars, spaces)
 
 /* Main barcode and card modules */
 
+/**
+ * @brief Make a barcode
+ *
+ * @param bars(Boolean): Optionally render bars (dark stripes)
+ * @param spaces(Boolean): Optionally render spaces (light stripes)
+ *
+ * @note Currently only one type of barcode (Code 39) is supported.
+ * If more barcode types are added, this will be the generic module
+ * that calls the type-specific generation module.
+ */
 module make_barcode(bars, spaces)
 {
     resolved_barcode_offset =
@@ -139,6 +172,9 @@ module make_barcode(bars, spaces)
     }
 }
 
+/**
+ * @brief Make a card
+ */
 module make_card()
 {
     color("white")
