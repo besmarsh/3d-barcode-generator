@@ -3,14 +3,8 @@ Render_Bars = true;
 // Render "spaces" (light stripes) of barcode
 Render_Spaces = true;
 
-// Height of stripes
-Stripe_Height = 15; // [1:0.1:30]
-
-// Width of barcode
-Barcode_Width = 65; // [10:1:200]
-
-// Thickness of barcode
-Barcode_Thickness = 1; // [0.1:0.1:5]
+// Barcode size (width x height x thickness)
+Barcode_Size = [65, 15, 1];
 
 // Barcode code to create, excluding start/stop characters
 Barcode_Code = "010101";
@@ -47,7 +41,7 @@ module make_stripe(color, width)
 {
     color(color)
     {
-        cube([width, Stripe_Height, Barcode_Thickness]);
+        cube([width, Barcode_Size[1], Barcode_Size[2]]);
     }
 }
 
@@ -80,7 +74,7 @@ module make_barcode_code_39(code)
      * space, but the last char shouldn't have a trailing space)
      */
     num_stripes = (offset_per_char * (len(code) + 2) - 1);
-    stripe_width = Barcode_Width / num_stripes;
+    stripe_width = Barcode_Size[0] / num_stripes;
 
     make_barcode_character(Code_39, "*", stripe_width);
     translate([stripe_width * char_bits, 0, 0])
