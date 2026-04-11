@@ -25,6 +25,13 @@ Barcode_Offset = [0, 3, 0.2];
 // Automatically align the barcode to the centre of the card (widthways), overriding the width offset in "Barcode Offset"
 Barcode_Align_Card_Centre = true;
 
+/* Barcode type definitions
+ *
+ * Each barcode type is an Object, which must have two members:
+ * "bits_per_char": An integer specifying the number of bits per character
+ * "chars": An Object, where each member is a character in the barcode's character set. The member name is a single-character string identifying the character, and the member value is the binary-encoded stripe pattern of the character
+ */
+
 Code_39 = object(
     [
         ["bits_per_char", 12],
@@ -43,6 +50,8 @@ Code_39 = object(
         ])]
     ]
 );
+
+/* Generic helper modules */
 
 module make_stripe(color, size)
 {
@@ -68,6 +77,8 @@ module make_barcode_character(char_set, char, stripe_size)
         }
     }
 }
+
+/* Barcode type-specific modules */
 
 module make_barcode_code_39(code)
 {
@@ -108,6 +119,8 @@ module make_barcode_code_39(code)
     }
 }
 
+/* Main barcode and card modules */
+
 module make_barcode()
 {
     resolved_barcode_offset =
@@ -127,6 +140,8 @@ module make_card()
         cube(Card_Size);
     }
 }
+
+/* main */
 
 if(Generate_Card)
 {
