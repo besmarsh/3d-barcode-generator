@@ -18,6 +18,9 @@ Card_Size = [85, 54, 0.8];
 // Offset of the barcode within the card, from the lower left corner
 Barcode_Offset = [0, 0, 0];
 
+// Automatically align the barcode to the centre of the card (widthways), overriding the width offset in "Barcode Offset"
+Barcode_Align_Card_Centre = true;
+
 Code_39 = object(
     [
         ["bits_per_char", 12],
@@ -103,7 +106,11 @@ module make_barcode_code_39(code)
 
 module make_barcode()
 {
-    translate(Barcode_Offset)
+    resolved_barcode_offset =
+        !Barcode_Align_Card_Centre ? Barcode_Offset
+        : [(Card_Size[0] - Barcode_Size[0]) / 2, Barcode_Offset[1], Barcode_Offset[2]];
+
+    translate(resolved_barcode_offset)
     {
         make_barcode_code_39(Barcode_Code);
     }
