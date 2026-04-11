@@ -61,14 +61,14 @@ module make_stripe(color, size)
     }
 }
 
-module make_barcode_character(char_set, char, stripe_size)
+module make_barcode_character(char_set, char, stripe_size, bars, spaces)
 {
     for (stripe = [ 0 : char_set["bits_per_char"] - 1 ])
     {
         // Stripe is a bar if the bit is set, otherwise a space
         Bar = (char_set["chars"][char] >> (11 - stripe)) & 0x1;
             
-        if((Bar && Render_Bars) || (!Bar && Render_Spaces))
+        if((Bar && bars) || (!Bar && spaces))
         {
             translate([stripe_size[0] * stripe, 0, 0])
             {
@@ -80,7 +80,7 @@ module make_barcode_character(char_set, char, stripe_size)
 
 /* Barcode type-specific modules */
 
-module make_barcode_code_39(code)
+module make_barcode_code_39(code, bars, spaces)
 {
     char_bits = Code_39["bits_per_char"];
     offset_per_char = char_bits + 1;
@@ -94,8 +94,8 @@ module make_barcode_code_39(code)
     num_stripes = (offset_per_char * (len(code) + 2) - 1);
     stripe_size = [Barcode_Size[0] / num_stripes, Barcode_Size[1], Barcode_Size[2]];
 
-    make_barcode_character(Code_39, "*", stripe_size);
-    if(Render_Spaces)
+    make_barcode_character(Code_39, "*", stripe_size, bars, spaces);
+    if(spaces)
     {
         translate([stripe_size[0] * char_bits, 0, 0])
         {
@@ -108,8 +108,8 @@ module make_barcode_code_39(code)
         {
             translate([stripe_size[0] * offset_per_char * i, 0, 0])
             {
-                make_barcode_character(Code_39, code[i], stripe_size);
-                if(Render_Spaces)
+                make_barcode_character(Code_39, code[i], stripe_size, bars, spaces);
+                if(spaces)
                 {
                     translate([stripe_size[0] * char_bits, 0, 0])
                     {
@@ -121,13 +121,13 @@ module make_barcode_code_39(code)
     }
     translate([stripe_size[0] * offset_per_char * (len(code) + 1), 0, 0])
     {
-        make_barcode_character(Code_39, "*", stripe_size);
+        make_barcode_character(Code_39, "*", stripe_size, bars, spaces);
     }
 }
 
 /* Main barcode and card modules */
 
-module make_barcode()
+module make_barcode(bars, spaces)
 {
     resolved_barcode_offset =
         !Barcode_Align_Card_Centre ? Barcode_Offset
@@ -135,7 +135,7 @@ module make_barcode()
 
     translate(resolved_barcode_offset)
     {
-        make_barcode_code_39(Barcode_Code);
+        make_barcode_code_39(Barcode_Code, bars, spaces);
     }
 }
 
@@ -154,8 +154,8 @@ if(Generate_Card)
     difference()
     {
         make_card();
-        make_barcode();
+        make_barcode(true, true);
     }
 }
 
-make_barcode();
+make_barcode(Render_Bars, Render_Spaces);
