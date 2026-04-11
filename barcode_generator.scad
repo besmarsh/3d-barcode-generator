@@ -37,15 +37,15 @@ Code_39 = object(
     ]
 );
 
-module make_stripe(color, width)
+module make_stripe(color, size)
 {
     color(color)
     {
-        cube([width, Barcode_Size[1], Barcode_Size[2]]);
+        cube(size);
     }
 }
 
-module make_barcode_character(char_set, char, stripe_width)
+module make_barcode_character(char_set, char, stripe_size)
 {
     for (stripe = [ 0 : char_set["bits_per_char"] - 1 ])
     {
@@ -54,9 +54,9 @@ module make_barcode_character(char_set, char, stripe_width)
             
         if((Bar && Render_Bars) || (!Bar && Render_Spaces))
         {
-            translate([stripe_width * stripe, 0, 0])
+            translate([stripe_size[0] * stripe, 0, 0])
             {
-                make_stripe(Bar ? "black" : "white", stripe_width);
+                make_stripe(Bar ? "black" : "white", stripe_size);
             }
         }
     }
@@ -74,30 +74,30 @@ module make_barcode_code_39(code)
      * space, but the last char shouldn't have a trailing space)
      */
     num_stripes = (offset_per_char * (len(code) + 2) - 1);
-    stripe_width = Barcode_Size[0] / num_stripes;
+    stripe_size = [Barcode_Size[0] / num_stripes, Barcode_Size[1], Barcode_Size[2]];
 
-    make_barcode_character(Code_39, "*", stripe_width);
-    translate([stripe_width * char_bits, 0, 0])
+    make_barcode_character(Code_39, "*", stripe_size);
+    translate([stripe_size[0] * char_bits, 0, 0])
     {
-        make_stripe("white", stripe_width);
+        make_stripe("white", stripe_size);
     }
-    translate([stripe_width * offset_per_char, 0, 0])
+    translate([stripe_size[0] * offset_per_char, 0, 0])
     {
         for(i = [0 : len(code) - 1])
         {
-            translate([stripe_width * offset_per_char * i, 0, 0])
+            translate([stripe_size[0] * offset_per_char * i, 0, 0])
             {
-                make_barcode_character(Code_39, code[i], stripe_width);
-                translate([stripe_width * char_bits, 0, 0])
+                make_barcode_character(Code_39, code[i], stripe_size);
+                translate([stripe_size[0] * char_bits, 0, 0])
                 {
-                    make_stripe("white", stripe_width);
+                    make_stripe("white", stripe_size);
                 }
             }
         }
     }
-    translate([stripe_width * offset_per_char * (len(code) + 1), 0, 0])
+    translate([stripe_size[0] * offset_per_char * (len(code) + 1), 0, 0])
     {
-        make_barcode_character(Code_39, "*", stripe_width);
+        make_barcode_character(Code_39, "*", stripe_size);
     }
 }
 
