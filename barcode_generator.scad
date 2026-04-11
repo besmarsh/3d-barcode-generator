@@ -95,9 +95,12 @@ module make_barcode_code_39(code)
     stripe_size = [Barcode_Size[0] / num_stripes, Barcode_Size[1], Barcode_Size[2]];
 
     make_barcode_character(Code_39, "*", stripe_size);
-    translate([stripe_size[0] * char_bits, 0, 0])
+    if(Render_Spaces)
     {
-        make_stripe("white", stripe_size);
+        translate([stripe_size[0] * char_bits, 0, 0])
+        {
+            make_stripe("white", stripe_size);
+        }
     }
     translate([stripe_size[0] * offset_per_char, 0, 0])
     {
@@ -106,9 +109,12 @@ module make_barcode_code_39(code)
             translate([stripe_size[0] * offset_per_char * i, 0, 0])
             {
                 make_barcode_character(Code_39, code[i], stripe_size);
-                translate([stripe_size[0] * char_bits, 0, 0])
+                if(Render_Spaces)
                 {
-                    make_stripe("white", stripe_size);
+                    translate([stripe_size[0] * char_bits, 0, 0])
+                    {
+                        make_stripe("white", stripe_size);
+                    }
                 }
             }
         }
