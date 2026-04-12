@@ -19,6 +19,9 @@ Generate_Card = true;
 // Card size (width x height x thickness). Width and height must be larger than barcode. Default is approximately standard credit card size
 Card_Size = [85, 54, 0.8];
 
+// Radius of card's rounded corners. Set to 0 for square corners. Default is standard credit card size
+Card_Rounded_Corner_Radius = 3.18;
+
 // Offset of the barcode within the card, from the lower left corner
 Barcode_Offset = [0, 3, 0.2];
 
@@ -53,6 +56,19 @@ Code_39 = object(
 );
 
 /* Generic helper modules */
+
+/**
+ * @brief Apply a fillet (corner rounding)
+ *
+ * @param r(Number): Fillet radius
+ */
+module fillet(r) {
+   offset(r = r) {
+     offset(delta = -r) {
+       children();
+     }
+   }
+}
 
 /**
  * @brief Make a barcode stripe (single line of colour)
@@ -179,7 +195,13 @@ module make_card()
 {
     color("white")
     {
-        cube(Card_Size);
+        linear_extrude(height = Card_Size[2])
+        {
+            fillet(Card_Rounded_Corner_Radius)
+            {
+                square([Card_Size[0], Card_Size[1]]);
+            }
+        }
     }
 }
 
