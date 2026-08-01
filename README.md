@@ -18,6 +18,14 @@ The Customizer allows tuning the size of the barcode, the size of the card, and 
 
 The generated model may look odd when using Preview. This occurs when the barcode and card are flush, as the top surfaces are in exactly the same plane. This can be avoided by adjusting the barcode offset so that the barcode is offset slightly above the card in the Z dimension. However, this will result in the top surface not being flush. Alternatively, generate the model with Render rather than Preview, where the model will look correct.
 
+## Barcode Types
+
+There are many different types of barcode, which encode characters differently. This library is written in such a way that it should be possible to add support for additional barcode types by adding a new object encoding the character set and a new function for performing the barcode type-specific generation.
+
+Currently the following barcode types are supported:
+
+* Code 39
+
 ### Setting Parameters for 3D Printing
 
 #### Multi-colour printers
