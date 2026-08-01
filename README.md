@@ -20,7 +20,7 @@ The generated model may look odd when using Preview. This occurs when the barcod
 
 ### Setting Parameters for 3D Printing
 
-The default parameters are set to optimal values for FDM 3D printers that are capable of printing in at least two colours, using a standard 0.2mm layer height. Barcodes generated using the default parameters will feature bars (dark stripes) 3 layers thick (0.6mm), where the top surface of the card is flush.
+The default parameters are set to optimal values for FDM 3D printers that are capable of printing in at least two colours, using a standard 0.2mm layer height. Barcodes generated using the default parameters will feature bars (dark stripes) 2 layers thick (0.4mm), where the top surface of the card is flush.
 
 To generate a barcode and card for printing on a single-colour 3D printer, the barcode thickness can be set to the thickness of a single layer (e.g. 0.2mm) and the third barcode offset value (thickness/Z dimension) set to the card thickness minus the barcode thickness. During printing a single manual colour change can be performed on the final layer.
 
