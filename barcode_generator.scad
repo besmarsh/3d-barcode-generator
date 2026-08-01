@@ -6,7 +6,7 @@ Render_Bars = true;
 Render_Spaces = true;
 
 // Barcode size (width x height x thickness)
-Barcode_Size = [65, 15, 0.6];
+Barcode_Size = [65, 15, 0.6]; // .01
 
 // Barcode code to create, excluding start/stop characters
 Barcode_Code = "010101";
@@ -17,13 +17,13 @@ Barcode_Code = "010101";
 Generate_Card = true;
 
 // Card size (width x height x thickness). Width and height must be larger than barcode. Default is approximately standard credit card size
-Card_Size = [85, 54, 0.8];
+Card_Size = [85, 54, 0.8]; // .01
 
 // Radius of card's rounded corners. Set to 0 for square corners. Default is standard credit card size
 Card_Rounded_Corner_Radius = 3.18;
 
 // Offset of the barcode within the card, from the lower left corner
-Barcode_Offset = [0, 3, 0.2];
+Barcode_Offset = [0, 3, 0.2]; // .01
 
 // Automatically align the barcode to the centre of the card (widthways), overriding the width offset in "Barcode Offset"
 Barcode_Align_Card_Centre = true;
